@@ -15,7 +15,7 @@ export default function Home() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    fetch("/api/count")
+    fetch("/api/count", { cache: "no-store" })
       .then((r) => r.json())
       .then((d) => setCount(d.count ?? 0))
       .catch(() => setCount(0));
@@ -41,11 +41,15 @@ export default function Home() {
         return;
       }
 
-      setCount(data.count);
-
       if (data.created) {
+        setCount(data.count);
         setForm({ status: "success", message: "You're on the list. Stand by for launch." });
         if (inputRef.current) inputRef.current.value = "";
+        // Safety net: re-fetch authoritative count in case POST response was stale
+        fetch("/api/count", { cache: "no-store" })
+          .then((r) => r.json())
+          .then((d) => setCount(d.count ?? 0))
+          .catch(() => {/* non-critical */});
       } else {
         setForm({ status: "duplicate" });
       }
