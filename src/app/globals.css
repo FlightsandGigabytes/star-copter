@@ -1,8 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Modern Tactical — charcoal/gold palette */
+  --charcoal-900: #0F1115;
+  --charcoal-800: #16191F;
+  --charcoal-700: #1E232B;
+  --charcoal-600: #2A3038;
+  --gold-500: #C8A24A;
+  --gold-400: #D9B765;
+  --gold-300: #E7CE8C;
+  --text-100: #ECEEF1;
+  --text-300: #B4BAC2;
+  --text-500: #7C828B;
+
+  --background: var(--charcoal-800);
+  --foreground: var(--text-100);
 }
 
 @theme inline {
@@ -12,15 +24,10 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans, Arial, Helvetica, sans-serif);
+  /* 2px gold top rule — the single visible theme signal on this branch */
+  border-top: 2px solid var(--gold-500);
 }
