@@ -1,32 +1,67 @@
 @import "tailwindcss";
 
 :root {
-  /* Modern Tactical — charcoal/gold palette */
-  --charcoal-900: #0F1115;
-  --charcoal-800: #16191F;
-  --charcoal-700: #1E232B;
-  --charcoal-600: #2A3038;
-  --gold-500: #C8A24A;
-  --gold-400: #D9B765;
-  --gold-300: #E7CE8C;
-  --text-100: #ECEEF1;
-  --text-300: #B4BAC2;
-  --text-500: #7C828B;
+  /* ── Trail Blazed — Sunset Prairie palette ──────────────────────────────
+     Pulled directly from the Trail Blazed game (HTML5 Canvas, Courier New,
+     SNES-style Oregon Trail platformer). This block is the single source of
+     truth for the landing-page theme; the game itself is read-only. */
 
-  --background: var(--charcoal-800);
-  --foreground: var(--text-100);
+  /* Night sky / chrome (game <body> + sky gradient + UI panels) */
+  --night-950: #0a0510; /* game body background — deepest base */
+  --sky-900:   #0d1f5c; /* deep night sky (C.sky0) */
+  --sky-800:   #152a70; /* sky gradient top */
+  --sky-600:   #2a5aa0; /* mid sky blue */
+  --ui-dark:   #0a0a18; /* game UI panels (C.uiDark) */
+  --card-bg:   rgba(10, 10, 24, 0.72); /* framed card over the dusk gradient */
+
+  /* Sunset horizon (game drawSky gradient stops) */
+  --horizon-peach: #e8a06a;
+  --horizon-sand:  #f0c080;
+
+  /* Gold — sun, canvas frame, UI numerals, title highlight */
+  --gold-500:   #ffd700; /* primary accent — C.gold0 / sun / frame */
+  --gold-600:   #e8a800; /* hover — C.gold1 */
+  --gold-700:   #b87800; /* active — C.gold2 */
+  --gold-shadow:#8b4a00; /* title drop shadow (title screen) */
+
+  /* Prairie — grass + trail dirt */
+  --grass-500: #4a8c3f; /* C.grass0 */
+  --grass-700: #2d5a28; /* C.grass1 */
+  --dirt-500:  #7a4f2a; /* C.dirt1 */
+
+  /* Parchment text (game journal / menu copy) */
+  --text-cream:     #e8d090; /* headings / bright body */
+  --text-parchment: #c8c8a0; /* secondary / menu text */
+  --text-muted:     #7a6a40; /* captions (#controls color) */
+
+  /* Embers — campfire warmth / warm error state */
+  --ember-500: #e84242;
+  --ember-600: #c83232;
+
+  --background: var(--night-950);
+  --foreground: var(--text-cream);
+
+  /* Typewriter / Oregon Trail journal face — the game's only font */
+  --font-display: "Courier New", ui-monospace, "Cascadia Mono", monospace;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-display);
 }
 
 body {
-  background: var(--background);
+  /* Dusk-to-night sky: mostly dark for legibility, with the game's gold sun
+     glowing in at 78% / 12% just like drawSky(). */
+  background:
+    radial-gradient(120% 80% at 78% 12%, rgba(255, 215, 0, 0.10) 0%, rgba(255, 215, 0, 0) 45%),
+    linear-gradient(180deg, var(--night-950) 0%, var(--sky-900) 45%, var(--sky-800) 100%);
+  background-attachment: fixed;
   color: var(--foreground);
-  font-family: var(--font-geist-sans, Arial, Helvetica, sans-serif);
-  border-top: 2px solid var(--gold-500);
+  font-family: var(--font-display);
+  border-top: 3px solid var(--gold-500);
+  box-shadow: inset 0 4px 24px rgba(255, 215, 0, 0.15);
+  min-height: 100vh;
 }

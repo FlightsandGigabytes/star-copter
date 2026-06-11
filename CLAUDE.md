@@ -1,4 +1,4 @@
-# Star Copter — Project Brief (CLAUDE.md)
+# Trail Blazed Landing Page — Project Brief (CLAUDE.md)
 
 This file is the standing context for every Claude Code session in this repo. Read it
 first, every time. The three subagents in `.claude/agents/` inherit this brief.
@@ -11,10 +11,11 @@ email, we accept them as an early signup, write the address to a Neon Postgres d
 and a live counter on the page ticks up to reflect the number of signups. That is the
 whole product.
 
-"Star Copter, a helicopter game coming soon" is only the marketing pretext on the page
-explaining what people are signing up for. NO game, gameplay, canvas, sprites, or game
-logic is built in any of Stages 1 through 4. Stage 5 (porting a real game to Next.js +
-Vercel) is a separate session and is OUT OF SCOPE here.
+"Trail Blazed, a pixel-art Oregon Trail platformer coming soon" is only the marketing
+pretext on the page explaining what people are signing up for. NO game, gameplay, canvas,
+sprites, or game logic is built in this repo. The actual Trail Blazed game is a separate
+project (`FlightsandGigabytes/trail-blazed`) and is read-only reference here — we match its
+look, we never modify it.
 
 ## Lead and crew
 
@@ -32,33 +33,51 @@ When a task spans two agents (build then ship), invoke them in sequence in one p
 - Next.js (App Router) + TypeScript + Tailwind CSS, scaffolded with `create-next-app`.
 - `src/` directory, import alias `@/*`, ESLint on, npm as the package manager.
 - Database: Neon Serverless Postgres (free tier), accessed via `@neondatabase/serverless`.
-- Host: Vercel (free tier), connected to a PRIVATE GitHub repo named `star-copter`.
-- Local repo path: `/Users/nandodesktop/Desktop/Cowork_Sandbox/Star-Copter`.
+- Host: Vercel (free tier), connected to a GitHub repo named `trail-blazed-landing-page`.
+- Local repo path: `/Users/nandodesktop/Desktop/Cowork_Sandbox/AI_Masters_Projects/Trail-Blazed-Landing-Page`.
 
-## Design system — Modern Tactical (charcoal / gold)
+## Design system — Sunset Prairie (Trail Blazed)
 
-Dark instrument-panel feel. Gold is the only accent. No blue anywhere. Generous
-negative space, thin gold rules, the counter rendered as a monospace instrument readout.
-
-Tokens (define as CSS variables / Tailwind theme extension):
+Re-skinned to match the real Trail Blazed game (HTML5 Canvas, SNES-style Oregon Trail
+platformer). Dusk-over-the-prairie feel: a deep night-blue sky warming toward a gold sun
+and a peach/sand horizon, gold as the primary accent, the signup card framed exactly like
+the game canvas (gold border + gold/ember glow), everything set in Courier New — the game's
+only typeface. Tokens below were pulled straight from the game source and live in
+`src/app/globals.css` as the single source of truth.
 
 ```
---charcoal-900: #0F1115   /* deepest base */
---charcoal-800: #16191F   /* primary background */
---charcoal-700: #1E232B   /* cards / surfaces */
---charcoal-600: #2A3038   /* borders / dividers */
---gold-500:     #C8A24A   /* primary accent */
---gold-400:     #D9B765   /* hover / highlight */
---gold-300:     #E7CE8C   /* subtle accent */
---text-100:     #ECEEF1   /* headings */
---text-300:     #B4BAC2   /* body */
---text-500:     #7C828B   /* muted / captions */
+/* night sky / chrome */
+--night-950: #0a0510   /* game body bg — deepest base */
+--sky-900:   #0d1f5c   /* deep night sky */
+--sky-800:   #152a70   /* sky gradient top */
+--sky-600:   #2a5aa0   /* mid sky blue */
+--ui-dark:   #0a0a18   /* game UI panels */
+/* sunset horizon (drawSky gradient) */
+--horizon-peach: #e8a06a
+--horizon-sand:  #f0c080
+/* gold — sun / frame / numerals / title */
+--gold-500: #ffd700    /* primary accent */
+--gold-600: #e8a800    /* hover */
+--gold-700: #b87800    /* active */
+--gold-shadow: #8b4a00 /* title drop shadow */
+/* prairie */
+--grass-500: #4a8c3f
+--grass-700: #2d5a28
+--dirt-500:  #7a4f2a
+/* parchment text */
+--text-cream:     #e8d090  /* headings / bright body */
+--text-parchment: #c8c8a0  /* secondary */
+--text-muted:     #7a6a40  /* captions */
+/* embers — warm error state */
+--ember-500: #e84242
+--ember-600: #c83232
 ```
 
-- Headings: strong geometric sans (Next.js default Geist or Inter is fine).
-- Counter numerals: monospace (Geist Mono / `ui-monospace`) for the gauge readout.
-- Feedback states use gold glow, never blue. Keep contrast AA or better on charcoal.
-- Tasteful only. A subtle rotor/horizon motif is welcome; no clip-art helicopters.
+- Typeface: Courier New monospace throughout (the game's font) — typewriter / trail-journal feel.
+- Title "TRAIL BLAZED": gold with a `--gold-shadow` drop shadow + gold glow, like the title screen.
+- Counter numerals: gold monospace readout with a soft gold glow, like the game's UI numbers.
+- Feedback states use gold (success) and ember red (error); never blue. Keep contrast AA on the dark sky.
+- Tasteful only. Sun-glow, horizon, and prairie-ground motifs are welcome; no clip-art.
 
 ## Stage plan (1–4)
 
